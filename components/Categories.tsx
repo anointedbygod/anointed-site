@@ -65,8 +65,11 @@ export default function Categories() {
   function getStyle(i: number): React.CSSProperties {
     const pos = getPos(i)
     const absp = Math.abs(pos)
+    // La card "di fronte" nel giro (es. con 4 categorie) non sporge da un lato: resta nascosta dietro la centrale
+    // e scivola fuori quando diventa vicina, così la composizione è sempre simmetrica.
+    if (N % 2 === 0 && absp === N / 2) return { transform: 'translateX(0) scale(0.6) rotateY(0deg)', zIndex: 0, opacity: 0, filter: 'blur(2px)', boxShadow: 'none', pointerEvents: 'none' }
     if (absp === 0) return { transform: 'translateX(0) scale(1) rotateY(0deg)', zIndex: 20, opacity: 1, filter: 'none', boxShadow: '0 20px 60px rgba(58,46,43,0.2)' }
-    if (absp === 1) return { transform: `translateX(${pos * 265}px) scale(0.78) rotateY(${pos * -38}deg)`, zIndex: 10, opacity: 0.7, filter: 'blur(0.5px)', boxShadow: 'none' }
+    if (absp === 1) return { transform: `translateX(${pos * 235}px) scale(0.8) rotateY(${pos * -32}deg)`, zIndex: 10, opacity: 0.75, filter: 'blur(0.5px)', boxShadow: 'none' }
     if (absp === 2) return { transform: `translateX(${pos * 310}px) scale(0.58) rotateY(${pos * -52}deg)`, zIndex: 5, opacity: 0.35, filter: 'blur(1.5px)', boxShadow: 'none' }
     if (absp === 3) return { transform: `translateX(${pos * 340}px) scale(0.42) rotateY(${pos * -60}deg)`, zIndex: 2, opacity: 0.12, filter: 'blur(3px)', boxShadow: 'none' }
     return { opacity: 0, zIndex: 1 }
