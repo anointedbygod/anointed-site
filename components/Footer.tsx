@@ -1,4 +1,5 @@
 'use client'
+import { inLingua } from '@/lib/lingua'
 import { COMING_SOON } from '@/lib/config'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -27,9 +28,9 @@ export default function Footer() {
   useEffect(() => {
     fetch('/api/sezioni')
       .then(r => r.json())
-      .then(data => setSezioni(Array.isArray(data) ? data.map((s: any) => ({ nome: s.nome, slug: s.slug })) : []))
+      .then(data => setSezioni(Array.isArray(data) ? data.map((s: any) => ({ nome: inLingua(locale, s.nome, s.nome_it), slug: s.slug })) : []))
       .catch(() => {})
-  }, [])
+  }, [locale])
 
   return (
     <footer style={{ background: '#3a2e2b' }}>

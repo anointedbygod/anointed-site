@@ -7,7 +7,7 @@ export async function GET() {
   if (COMING_SOON) return NextResponse.json([])
   const { data, error } = await supabaseAdmin
     .from('prodotti')
-    .select(`*, varianti(*), sezioni(id, nome, slug)`)
+    .select(`*, varianti(*), sezioni(id, nome, nome_it, slug)`)
     .eq('attivo', true)
     .order('created_at', { ascending: false })
   if (error) return NextResponse.json({ error }, { status: 500 })

@@ -1,4 +1,5 @@
 'use client'
+import { inLingua } from '@/lib/lingua'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useRef, useEffect, useState, useCallback } from 'react'
@@ -34,7 +35,7 @@ export default function Categories() {
         if (!Array.isArray(data)) { setLoaded(true); return }
         const dynItems: CatItem[] = data.map((s: any, i: number) => ({
           slug: s.slug,
-          nome: s.nome,
+          nome: inLingua(locale, s.nome, s.nome_it),
           immagine: s.immagine || null,
           ...DYN_COLORS[i % DYN_COLORS.length],
         }))

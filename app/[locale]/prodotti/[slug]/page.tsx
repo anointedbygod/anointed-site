@@ -1,5 +1,7 @@
 'use client'
-import FotoProdotto from '@/components/FotoProdotto'
+import FotoProdotto, { metaDi } from '@/components/FotoProdotto'
+import { inLingua } from '@/lib/lingua'
+import { IconaCura, ETICHETTE_CURA, soloCodiciValidi } from '@/components/IconeCura'
 import { COMING_SOON } from '@/lib/config'
 
 import { useState, useEffect } from 'react'
@@ -12,8 +14,8 @@ import WishlistButton from '@/components/WishlistButton'
 
 interface Variante { id: string; taglia: string; colore: string; stock: number; colore_id?: string }
 interface ImgColore { url: string; ordine: number }
-interface ColoreData { id: string; nome: string; prezzo_aggiuntivo: number; immagini_colore: ImgColore[]; varianti: Variante[] }
-interface Prodotto { id: string; nome: string; prezzo: number; descrizione: string; composizione?: string | null; cura?: string | null; paese_origine?: string | null; produttore?: string | null; immagini: string[]; slug: string; categoria: string; tabella_taglie?: string | null; sezioni?: { nome: string } | null; varianti: Variante[]; prezzo_per_colore: boolean }
+interface ColoreData { id: string; nome: string; nome_it?: string | null; hex?: string | null; prezzo_aggiuntivo: number; immagini_colore: ImgColore[]; varianti: Variante[] }
+interface Prodotto { id: string; nome: string; nome_it?: string | null; descrizione_it?: string | null; composizione_it?: string | null; cura_icone?: string[] | null; foto_meta?: unknown; prezzo: number; descrizione: string; composizione?: string | null; cura?: string | null; paese_origine?: string | null; produttore?: string | null; immagini: string[]; slug: string; categoria: string; tabella_taglie?: string | null; sezioni?: { nome: string; nome_it?: string | null } | null; varianti: Variante[]; prezzo_per_colore: boolean }
 
 export default function ProdottoPage() {
   const params = useParams()
@@ -63,6 +65,12 @@ export default function ProdottoPage() {
     : prodotto.immagini?.length ? prodotto.immagini : ['']
 
   const prezzo = prodotto.prezzo_per_colore && selectedColore ? selectedColore.prezzo_aggiuntivo : prodotto.prezzo
+  const nomeL = inLingua(locale, prodotto.nome, prodotto.nome_it)
+  const descrL = inLingua(locale, prodotto.descrizione, prodotto.descrizione_it)
+  const composizioneL = inLingua(locale, prodotto.composizione, prodotto.composizione_it)
+  const icone = soloCodiciValidi(prodotto.cura_icone)
+  const nomeColore = (c: ColoreData | null) => c ? inLingua(locale, c.nome, c.nome_it) : ''
+  const conCampioni = colori.some(c => c.hex)
   const taglieDisponibili = selectedColore ? selectedColore.varianti?.filter(v => v.colore_id === selectedColore.id || v.colore === selectedColore.nome) || [] : prodotto.varianti || []
   const varianteSel = taglieDisponibili.find(v => v.taglia === selectedTaglia)
   const inStock = !varianteSel || varianteSel.stock > 0
@@ -105,7 +113,7 @@ export default function ProdottoPage() {
           {/* LEFT — Gallery */}
           <div>
             <div style={{ aspectRatio: '3/4', borderRadius: '2px', overflow: 'hidden', background: imgs[activeImg] ? '#fff' : 'linear-gradient(135deg, #e8d2c3 0%, #c1a99a 100%)', marginBottom: '0.75rem', position: 'relative' }}>
-        {imgs[activeImg] && <FotoProdotto src={imgs[activeImg]} alt={prodotto.nome} />}
+        {imgs[activeImg] && <FotoProdotto src={imgs[activeImg]} alt={nomeL} meta={metaDi(prodotto.foto_meta, imgs[activeImg])} />}
               <div style={{ position: 'absolute', top: '16px', right: '16px', zIndex: 2 }}>
                 <WishlistButton prodottoId={prodotto.id} />
               </div>
@@ -122,7 +130,7 @@ export default function ProdottoPage() {
             {imgs.length > 1 && (
               <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
                 {imgs.map((img, i) => (
-                  <button key={i} onClick={() => setActiveImg(i)} style={{ width: '56px', height: '70px', borderRadius: '2px', border: 'none', background: img ? `url(${img}) center/cover` : '#e8d2c3', cursor: 'pointer', padding: 0, flexShrink: 0, outline: i === activeImg ? '1.5px solid #3a2e2b' : '1.5px solid transparent', outlineOffset: '2px', opacity: i === activeImg ? 1 : 0.6 }} />
+                  <button key={i} onClick={() => setActiveImg(i)} style={{ width: '56px', height: '70px', borderRadius: '2px', border: 'none', background: img ? `url(${img}) ${metaDi(prodotto.foto_meta, img)?.x ?? 50}% ${metaDi(prodotto.foto_meta, img)?.y ?? 50}%/cover` : '#e8d2c3', cursor: 'pointer', padding: 0, flexShrink: 0, outline: i === activeImg ? '1.5px solid #3a2e2b' : '1.5px solid transparent', outlineOffset: '2px', opacity: i === activeImg ? 1 : 0.6 }} />
                 ))}
               </div>
             )}
@@ -130,8 +138,8 @@ export default function ProdottoPage() {
 
           {/* RIGHT */}
           <div className="prod-info" style={{ position: 'sticky', top: '80px' }}>
-            <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '10px', letterSpacing: '0.2em', color: '#c1a99a', margin: '0 0 0.75rem' }}>{(prodotto.sezioni?.nome || prodotto.categoria)?.toUpperCase()}</p>
-            <h1 style={{ fontFamily: 'Inter, sans-serif', fontSize: 'clamp(1.4rem, 2.5vw, 2.2rem)', fontWeight: 300, color: '#3a2e2b', margin: '0 0 0.75rem', letterSpacing: '0.03em' }}>{prodotto.nome}</h1>
+            <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '10px', letterSpacing: '0.2em', color: '#c1a99a', margin: '0 0 0.75rem' }}>{(inLingua(locale, prodotto.sezioni?.nome, prodotto.sezioni?.nome_it) || prodotto.categoria)?.toUpperCase()}</p>
+            <h1 style={{ fontFamily: 'Inter, sans-serif', fontSize: 'clamp(1.4rem, 2.5vw, 2.2rem)', fontWeight: 300, color: '#3a2e2b', margin: '0 0 0.75rem', letterSpacing: '0.03em' }}>{nomeL}</h1>
             <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '22px', fontWeight: 400, color: '#3a2e2b', margin: '0 0 1.5rem', transition: 'all 0.3s ease' }}>€ {prezzo.toFixed(2)}</p>
 
             <div style={{ height: '1px', background: 'rgba(193,169,154,0.3)', marginBottom: '1.5rem' }} />
@@ -140,12 +148,21 @@ export default function ProdottoPage() {
             {colori.length > 0 && (
               <div style={{ marginBottom: '1.5rem' }}>
                 <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '10px', letterSpacing: '0.16em', color: '#3a2e2b', margin: '0 0 0.75rem', fontWeight: 500 }}>
-                  {colorLabel} — <span style={{ color: '#5d4d42', fontWeight: 400 }}>{selectedColore?.nome}</span>
+                  {colorLabel} — <span style={{ color: '#5d4d42', fontWeight: 400 }}>{nomeColore(selectedColore)}</span>
                 </p>
                 <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-                  {colori.map(colore => (
+                  {conCampioni ? colori.map(colore => {
+                    const scelto = selectedColore?.id === colore.id
+                    return (
+                      <button key={colore.id} onClick={() => setSelectedColore(colore)} aria-pressed={scelto} title={nomeColore(colore)}
+                        style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', width: '84px', textAlign: 'left' }}>
+                        <span style={{ display: 'block', height: '46px', borderRadius: '4px', background: colore.hex || 'linear-gradient(135deg, #e8d2c3, #c1a99a)', border: '1px solid rgba(58,46,43,0.12)', outline: scelto ? '1.5px solid #3a2e2b' : '1.5px solid transparent', outlineOffset: '3px', transition: 'outline-color 0.2s' }} />
+                        <span style={{ display: 'block', fontFamily: 'Inter, sans-serif', fontSize: '11px', color: '#3a2e2b', marginTop: '0.55rem', fontWeight: scelto ? 500 : 400, lineHeight: 1.3 }}>{nomeColore(colore)}</span>
+                      </button>
+                    )
+                  }) : colori.map(colore => (
                     <button key={colore.id} onClick={() => setSelectedColore(colore)} style={{ padding: '0.45rem 0.875rem', borderRadius: '1px', cursor: 'pointer', fontFamily: 'Inter, sans-serif', fontSize: '11px', letterSpacing: '0.1em', background: selectedColore?.id === colore.id ? '#3a2e2b' : 'transparent', color: selectedColore?.id === colore.id ? '#f1eae4' : '#3a2e2b', border: '1px solid', borderColor: selectedColore?.id === colore.id ? '#3a2e2b' : 'rgba(193,169,154,0.5)', transition: 'all 0.2s' }}>
-                      {colore.nome}
+                      {nomeColore(colore)}
                     </button>
                   ))}
                 </div>
@@ -179,19 +196,30 @@ export default function ProdottoPage() {
               {COMING_SOON ? 'COMING SOON' : added ? addedText : !inStock ? outOfStock : !selectedTaglia ? selectSize : addToCart}
             </button>
 
-            {prodotto.descrizione && (
+            {descrL && (
               <>
                 <div style={{ height: '1px', background: 'rgba(193,169,154,0.3)', margin: '1.5rem 0' }} />
-                <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '13px', lineHeight: 1.8, color: '#5d4d42', margin: 0 }}>{prodotto.descrizione}</p>
+                <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '13px', lineHeight: 1.8, color: '#5d4d42', margin: 0 }}>{descrL}</p>
               </>
             )}
 
-            {(prodotto.composizione || prodotto.cura || prodotto.paese_origine || prodotto.produttore) && (
+            {(composizioneL || prodotto.cura || icone.length > 0 || prodotto.paese_origine || prodotto.produttore) && (
               <>
                 <div style={{ height: '1px', background: 'rgba(193,169,154,0.3)', margin: '1.5rem 0' }} />
                 <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'auto 1fr', gap: '0.55rem 1.25rem', fontFamily: 'Inter, sans-serif', fontSize: '12px', lineHeight: 1.7, color: '#5d4d42' }}>
-                  {prodotto.composizione && (<><dt style={{ letterSpacing: '0.12em', fontSize: '10px', color: '#3a2e2b', fontWeight: 500, paddingTop: '2px' }}>{locale === 'it' ? 'COMPOSIZIONE' : 'COMPOSITION'}</dt><dd style={{ margin: 0 }}>{prodotto.composizione}</dd></>)}
-                  {prodotto.cura && (<><dt style={{ letterSpacing: '0.12em', fontSize: '10px', color: '#3a2e2b', fontWeight: 500, paddingTop: '2px' }}>{locale === 'it' ? 'CURA' : 'CARE'}</dt><dd style={{ margin: 0 }}>{prodotto.cura}</dd></>)}
+                  {composizioneL && (<><dt style={{ letterSpacing: '0.12em', fontSize: '10px', color: '#3a2e2b', fontWeight: 500, paddingTop: '2px' }}>{locale === 'it' ? 'COMPOSIZIONE' : 'COMPOSITION'}</dt><dd style={{ margin: 0 }}>{composizioneL}</dd></>)}
+                  {(icone.length > 0 || prodotto.cura) && (<><dt style={{ letterSpacing: '0.12em', fontSize: '10px', color: '#3a2e2b', fontWeight: 500, paddingTop: '2px' }}>{locale === 'it' ? 'CURA' : 'CARE'}</dt><dd style={{ margin: 0 }}>
+                    {icone.length > 0 ? (
+                      <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexWrap: 'wrap', gap: '0.9rem 1rem' }}>
+                        {icone.map(c => (
+                          <li key={c} title={ETICHETTE_CURA[c][locale]} style={{ width: '64px', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: '0.35rem', color: '#3a2e2b' }}>
+                            <IconaCura codice={c} size={30} />
+                            <span style={{ fontSize: '9.5px', lineHeight: 1.3, color: '#5d4d42' }}>{ETICHETTE_CURA[c][locale]}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : prodotto.cura}
+                  </dd></>)}
                   {prodotto.paese_origine && (<><dt style={{ letterSpacing: '0.12em', fontSize: '10px', color: '#3a2e2b', fontWeight: 500, paddingTop: '2px' }}>{locale === 'it' ? 'ORIGINE' : 'ORIGIN'}</dt><dd style={{ margin: 0 }}>{prodotto.paese_origine}</dd></>)}
                   {prodotto.produttore && (<><dt style={{ letterSpacing: '0.12em', fontSize: '10px', color: '#3a2e2b', fontWeight: 500, paddingTop: '2px' }}>{locale === 'it' ? 'PRODUTTORE' : 'MANUFACTURER'}</dt><dd style={{ margin: 0 }}>{prodotto.produttore}</dd></>)}
                 </dl>

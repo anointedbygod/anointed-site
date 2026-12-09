@@ -1,3 +1,4 @@
+import { inLingua } from '@/lib/lingua'
 import type { Metadata } from 'next'
 import { supabaseAdmin } from '@/lib/supabase-admin'
 import { COMING_SOON } from '@/lib/config'
@@ -14,20 +15,22 @@ export async function generateMetadata({
 
   const { data: prodotto } = await supabaseAdmin
     .from('prodotti')
-    .select('nome, descrizione, immagini')
+    .select('nome, nome_it, descrizione, descrizione_it, immagini')
     .eq('slug', slug)
     .eq('attivo', true)
     .single()
 
   if (!prodotto) return { title: 'Prodotto — ANOINTED' }
+  const nome = inLingua(locale, prodotto.nome, prodotto.nome_it)
+  const descr = inLingua(locale, prodotto.descrizione, prodotto.descrizione_it)
 
   return {
-    title: prodotto.nome,
-    description: prodotto.descrizione || (isIT ? `Scopri ${prodotto.nome} su ANOINTED.` : `Discover ${prodotto.nome} on ANOINTED.`),
+    title: nome,
+    description: descr || (isIT ? `Scopri ${nome} su ANOINTED.` : `Discover ${nome} on ANOINTED.`),
     openGraph: {
-      title: `${prodotto.nome} — ANOINTED`,
-      description: prodotto.descrizione || '',
-      images: prodotto.immagini?.[0] ? [{ url: prodotto.immagini[0], width: 800, height: 1000, alt: prodotto.nome }] : [],
+      title: `${nome} — ANOINTED`,
+      description: descr || '',
+      images: prodotto.immagini?.[0] ? [{ url: prodotto.immagini[0], width: 800, height: 1000, alt: nome }] : [],
     },
   }
 }

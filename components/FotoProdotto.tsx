@@ -21,7 +21,14 @@ function coloreAngoli(img: HTMLImageElement): string {
   } catch { return '#ffffff' } // immagine di un altro dominio senza CORS
 }
 
-export default function FotoProdotto({ src, alt = '' }: { src: string; alt?: string }) {
+export type MetaFoto = { adatta?: 'auto' | 'riempi' | 'intera'; x?: number; y?: number }
+// Inquadratura salvata dall'admin per ogni foto: prodotto.foto_meta[url]
+export const metaDi = (fotoMeta: unknown, url: string): MetaFoto | undefined =>
+  fotoMeta && typeof fotoMeta === 'object' ? (fotoMeta as Record<string, MetaFoto>)[url] : undefined
+
+export default function FotoProdotto({ src, alt = '', meta }: { src: string; alt?: string; meta?: MetaFoto }) {
+  const adatta = meta?.adatta || 'auto'
+  const pos = `${meta?.x ?? 50}% ${meta?.y ?? 50}%`
   const [fondo, setFondo] = useState<string | null>(null) // null = foto verticale, riempie il riquadro
   useEffect(() => {
     let attivo = true
@@ -29,14 +36,15 @@ export default function FotoProdotto({ src, alt = '' }: { src: string; alt?: str
     img.crossOrigin = 'anonymous'
     img.onload = () => {
       if (!attivo || img.naturalHeight === 0) return
-      setFondo(img.naturalWidth / img.naturalHeight > SOGLIA ? coloreAngoli(img) : null)
+      const intera = adatta === 'intera' || (adatta === 'auto' && img.naturalWidth / img.naturalHeight > SOGLIA)
+      setFondo(intera ? coloreAngoli(img) : null)
     }
     img.src = src
     return () => { attivo = false }
-  }, [src])
+  }, [src, adatta])
 
   const strato = { position: 'absolute' as const, inset: 0 }
   const etichetta = alt ? { role: 'img', 'aria-label': alt } : {}
-  if (!fondo) return <div {...etichetta} style={{ ...strato, background: `url(${src}) center/cover` }} />
+  if (!fondo || adatta === 'riempi') return <div {...etichetta} style={{ ...strato, background: `url(${src}) ${pos}/cover no-repeat` }} />
   return <div {...etichetta} style={{ ...strato, background: `${fondo} url(${src}) center/contain no-repeat` }} />
 }

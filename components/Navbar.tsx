@@ -1,4 +1,5 @@
 'use client'
+import { inLingua } from '@/lib/lingua'
 
 import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
@@ -31,9 +32,9 @@ export default function Navbar({ forceOpaque = false, onCartClick = () => {} }: 
   useEffect(() => {
     fetch('/api/sezioni').then(r => r.json()).then(data => {
       if (!Array.isArray(data)) return
-      setSezioniDyn(data.map((s: any) => ({ nome: s.nome, slug: s.slug })))
+      setSezioniDyn(data.map((s: any) => ({ nome: inLingua(locale, s.nome, s.nome_it), slug: s.slug })))
     }).catch(() => {})
-  }, [])
+  }, [locale])
 
   useEffect(() => {
     const handleScroll = () => {

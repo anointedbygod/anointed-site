@@ -1,5 +1,6 @@
 'use client'
-import FotoProdotto from '@/components/FotoProdotto'
+import { inLingua } from '@/lib/lingua'
+import FotoProdotto, { metaDi } from '@/components/FotoProdotto'
 import { COMING_SOON, GENERI_ATTIVI } from '@/lib/config'
 
 import { useState, useEffect } from 'react'
@@ -9,7 +10,7 @@ import WishlistButton from '@/components/WishlistButton'
 import { useSearchParams, usePathname } from 'next/navigation'
 
 interface Sezione { id: string; nome: string; slug: string }
-interface Prodotto { id: string; nome: string; prezzo: number; immagini: string[]; slug: string; sezione_id: string | null; sezioni: Sezione | null }
+interface Prodotto { id: string; nome: string; nome_it?: string | null; foto_meta?: unknown; prezzo: number; immagini: string[]; slug: string; sezione_id: string | null; sezioni: Sezione | null }
 type Tab = { label: string; value: string }
 
 export default function ProdottiPage() {
@@ -38,7 +39,7 @@ export default function ProdottiPage() {
       setProdotti(Array.isArray(prodData) ? prodData : [])
 
       const dynTabs: Tab[] = Array.isArray(sezData)
-        ? sezData.map((s: any) => ({ label: s.nome, value: s.slug }))
+        ? sezData.map((s: any) => ({ label: inLingua(locale, s.nome, s.nome_it), value: s.slug }))
         : []
       setTabs([{ label: allTabLabel, value: '' }, ...dynTabs])
       setLoading(false)
@@ -120,7 +121,7 @@ function ProductCard({ prodotto, i, locale }: { prodotto: Prodotto; i: number; l
       style={{ textDecoration: 'none', display: 'block', opacity: 1, animation: `fadeUp 0.5s ease ${i * 0.06}s both` }}>
       <style>{`@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}`}</style>
       <div style={{ aspectRatio: '3/4', background: hasImg ? '#fff' : 'linear-gradient(135deg, #e8d2c3 0%, #c1a99a 100%)', borderRadius: '2px', marginBottom: '0.875rem', overflow: 'hidden', position: 'relative' }}>
-        {hasImg && <FotoProdotto src={prodotto.immagini[0]} alt={prodotto.nome} />}
+        {hasImg && <FotoProdotto src={prodotto.immagini[0]} alt={inLingua(locale, prodotto.nome, prodotto.nome_it)} meta={metaDi(prodotto.foto_meta, prodotto.immagini[0])} />}
         <div style={{ position: 'absolute', top: '10px', right: '10px', zIndex: 3 }} onClick={e => e.preventDefault()}>
           <WishlistButton prodottoId={prodotto.id} size={16} />
         </div>
@@ -141,7 +142,7 @@ function ProductCard({ prodotto, i, locale }: { prodotto: Prodotto; i: number; l
           <span style={{ fontFamily: 'Inter, sans-serif', fontSize: '10px', letterSpacing: '0.14em', color: '#3a2e2b' }}>{viewLabel}</span>
         </div>
       </div>
-      <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '12px', color: '#3a2e2b', margin: '0 0 0.2rem' }}>{prodotto.nome}</p>
+      <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '12px', color: '#3a2e2b', margin: '0 0 0.2rem' }}>{inLingua(locale, prodotto.nome, prodotto.nome_it)}</p>
       <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '12px', color: '#5d4d42', margin: 0 }}>€ {prodotto.prezzo.toFixed(2)}</p>
     </Link>
   )

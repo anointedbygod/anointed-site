@@ -1,5 +1,6 @@
 'use client'
-import FotoProdotto from '@/components/FotoProdotto'
+import { inLingua } from '@/lib/lingua'
+import FotoProdotto, { metaDi } from '@/components/FotoProdotto'
 import { useRef, useEffect, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -63,7 +64,7 @@ function ProductCard({ prodotto, i, visible, shopNow, locale }: any) {
     <Link href={`/${locale}/prodotti/${prodotto.slug}`} onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
       style={{ textDecoration: 'none', opacity: visible ? 1 : 0, transform: visible ? 'translateY(0)' : 'translateY(24px)', transition: `opacity 0.7s ease ${i*0.1}s, transform 0.7s ease ${i*0.1}s`, display: 'block' }}>
       <div style={{ aspectRatio: '3/4', background: hasImage ? '#fff' : 'linear-gradient(135deg, #e8d2c3 0%, #c1a99a 100%)', borderRadius: '2px', marginBottom: '1rem', overflow: 'hidden', position: 'relative' }}>
-        {hasImage && <FotoProdotto src={prodotto.immagini[0]} alt={prodotto.nome} />}
+        {hasImage && <FotoProdotto src={prodotto.immagini[0]} alt={inLingua(locale, prodotto.nome, prodotto.nome_it)} meta={metaDi(prodotto.foto_meta, prodotto.immagini[0])} />}
         {!hasImage && (
           <Image src="/monogram-brown.svg" alt="" width={40} height={40}
             style={{ position: 'absolute', top: '12px', left: '12px', width: '32px', height: '32px', opacity: 0.2, pointerEvents: 'none' }} />
@@ -77,7 +78,7 @@ function ProductCard({ prodotto, i, visible, shopNow, locale }: any) {
           <span style={{ fontFamily: 'Inter, sans-serif', fontSize: '10px', letterSpacing: '0.14em', color: '#3a2e2b' }}>{shopNow}</span>
         </div>
       </div>
-      <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '12px', color: '#3a2e2b', margin: '0 0 0.2rem' }}>{prodotto.nome}</p>
+      <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '12px', color: '#3a2e2b', margin: '0 0 0.2rem' }}>{inLingua(locale, prodotto.nome, prodotto.nome_it)}</p>
       <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '12px', color: '#5d4d42', margin: 0 }}>€ {prodotto.prezzo.toFixed(2)}</p>
     </Link>
   )
