@@ -1,7 +1,7 @@
 // Interruttore globale: finché è true i capi e le categorie sono "COMING SOON":
 // nomi nascosti sia nell'interfaccia sia nelle API pubbliche, acquisto bloccato lato server.
 // Al lancio metti false.
-export const COMING_SOON = true
+export const COMING_SOON = false
 
 // Evento EquipHer (21/11/2026) concluso: pagina QR e scanner staff spenti. Metti true per riattivarli.
 export const EVENTO_EQUIPHER_ATTIVO = false
