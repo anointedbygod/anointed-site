@@ -12,7 +12,7 @@ const DYN_COLORS = [
   { bg: '#e8d2c3', monogram: '/monogram-brown.svg', light: true },
 ]
 
-interface CatItem { slug: string; nome: string; bg: string; monogram: string; light: boolean }
+interface CatItem { slug: string; nome: string; bg: string; monogram: string; light: boolean; immagine?: string | null }
 
 export default function Categories() {
   const [active, setActive] = useState(0)
@@ -35,6 +35,7 @@ export default function Categories() {
         const dynItems: CatItem[] = data.map((s: any, i: number) => ({
           slug: s.slug,
           nome: s.nome,
+          immagine: s.immagine || null,
           ...DYN_COLORS[i % DYN_COLORS.length],
         }))
         setItems(dynItems)
@@ -105,9 +106,19 @@ export default function Categories() {
             <Link key={cat.slug} href={soon ? '#' : `/${locale}/prodotti?genere=${genere}&cat=${cat.slug}`}
               onClick={e => { if (soon || !isActive) { e.preventDefault(); if (!isActive) setActive(i) } }}
               style={{ position: 'absolute', width: '280px', height: '380px', background: cat.bg, borderRadius: '4px', display: 'flex', flexDirection: 'column', alignItems: 'flex-end', justifyContent: 'flex-end', padding: '1.25rem', textDecoration: 'none', transformStyle: 'preserve-3d', transition: 'transform 0.55s cubic-bezier(0.25,0.46,0.45,0.94), opacity 0.55s ease, filter 0.55s ease, box-shadow 0.55s ease', overflow: 'hidden', ...getStyle(i) }}>
-              <Image src={cat.monogram} alt="" width={48} height={48} style={{ position: 'absolute', top: '14px', left: '14px', width: '40px', height: '40px', opacity: 0.22, pointerEvents: 'none' }} />
-              <Image src={cat.monogram} alt="" width={120} height={120} style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: '120px', height: '120px', opacity: isActive ? 0.08 : 0.05, pointerEvents: 'none', transition: 'opacity 0.3s' }} />
-              <span style={{ fontFamily: 'Inter, sans-serif', fontSize: '10px', letterSpacing: '0.18em', fontWeight: 500, color: cat.light ? '#3a2e2b' : '#f1eae4', position: 'relative', zIndex: 1 }}>
+              {cat.immagine && !soon ? (
+                <>
+                  {/* Foto caricata dall'admin (Sezioni) + velatura in basso per leggere il nome */}
+                  <div aria-hidden style={{ position: 'absolute', inset: 0, background: `url(${cat.immagine}) center/cover`, pointerEvents: 'none' }} />
+                  <div aria-hidden style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(30,22,20,0) 55%, rgba(30,22,20,0.55) 100%)', pointerEvents: 'none' }} />
+                </>
+              ) : (
+                <>
+                  <Image src={cat.monogram} alt="" width={48} height={48} style={{ position: 'absolute', top: '14px', left: '14px', width: '40px', height: '40px', opacity: 0.22, pointerEvents: 'none' }} />
+                  <Image src={cat.monogram} alt="" width={120} height={120} style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: '120px', height: '120px', opacity: isActive ? 0.08 : 0.05, pointerEvents: 'none', transition: 'opacity 0.3s' }} />
+                </>
+              )}
+              <span style={{ fontFamily: 'Inter, sans-serif', fontSize: '10px', letterSpacing: '0.18em', fontWeight: 500, color: cat.immagine && !soon ? '#f1eae4' : cat.light ? '#3a2e2b' : '#f1eae4', position: 'relative', zIndex: 1 }}>
                 {soon ? 'COMING SOON' : cat.nome.toUpperCase()}
               </span>
             </Link>
