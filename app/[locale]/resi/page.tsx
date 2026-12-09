@@ -30,7 +30,7 @@ export default function ResiPage() {
           <Section title={isIT ? 'Come effettuare un reso' : 'How to Return'}>
             {isIT ? (
               <ol style={{ paddingLeft: '1.25rem' }}>
-                <li style={{ marginBottom: '0.75rem' }}>Contatta il nostro servizio clienti entro 14 giorni dal ricevimento a <strong>sofia.meneghetti@pec.it</strong> indicando numero ordine e motivo del reso.</li>
+                <li style={{ marginBottom: '0.75rem' }}>Contatta il nostro servizio clienti entro 14 giorni dal ricevimento a <strong>team@anointed.it</strong> indicando numero ordine e motivo del reso.</li>
                 <li style={{ marginBottom: '0.75rem' }}>Riceverai le istruzioni per la restituzione entro 48 ore lavorative.</li>
                 <li style={{ marginBottom: '0.75rem' }}>Imballa il prodotto nell'imballo originale, con etichette e tag intatti.</li>
                 <li style={{ marginBottom: '0.75rem' }}>Spedisci il pacco all'indirizzo che ti verrà comunicato. Le spese di reso sono a carico del cliente.</li>
@@ -38,7 +38,7 @@ export default function ResiPage() {
               </ol>
             ) : (
               <ol style={{ paddingLeft: '1.25rem' }}>
-                <li style={{ marginBottom: '0.75rem' }}>Contact our customer service within 14 days of receipt at <strong>sofia.meneghetti@pec.it</strong> with your order number and reason for return.</li>
+                <li style={{ marginBottom: '0.75rem' }}>Contact our customer service within 14 days of receipt at <strong>team@anointed.it</strong> with your order number and reason for return.</li>
                 <li style={{ marginBottom: '0.75rem' }}>You will receive return instructions within 48 working hours.</li>
                 <li style={{ marginBottom: '0.75rem' }}>Pack the product in its original packaging, with tags and labels intact.</li>
                 <li style={{ marginBottom: '0.75rem' }}>Ship the package to the address we will provide. Return shipping costs are at the customer's expense.</li>
@@ -71,7 +71,7 @@ export default function ResiPage() {
               : 'Complete and send this form only if you wish to withdraw from the contract (you may also notify us of your withdrawal by any other unequivocal statement).'}</p>
             <div style={{ background: '#fff', border: '1px solid rgba(193,169,154,0.35)', borderRadius: '4px', padding: '1.25rem 1.5rem', margin: '1rem 0', fontSize: '13px', lineHeight: 1.9 }}>
               <p style={{ margin: '0 0 0.75rem' }}>
-                {isIT ? 'Destinatario: ' : 'To: '}{AZIENDA.ragioneSociale}, {AZIENDA.sede} — {AZIENDA.pec} / {AZIENDA.email}
+                {isIT ? 'Destinatario: ' : 'To: '}{AZIENDA.ragioneSociale}, {AZIENDA.sede} — {AZIENDA.emailResi}
               </p>
               <p style={{ margin: '0 0 0.75rem' }}>
                 {isIT
@@ -88,8 +88,8 @@ export default function ResiPage() {
 
           <Section title={isIT ? 'Prodotti difettosi' : 'Defective Products'}>
             <p>{isIT
-              ? 'In caso di prodotto difettoso o non conforme all\'ordine, contatta immediatamente sofia.meneghetti@pec.it con foto del difetto. Provvederemo alla sostituzione o al rimborso completo, con spese di spedizione a nostro carico.'
-              : 'In case of a defective or non-conforming product, contact sofia.meneghetti@pec.it immediately with photos of the defect. We will arrange a replacement or full refund, with shipping costs at our expense.'
+              ? 'In caso di prodotto difettoso o non conforme all\'ordine, contatta immediatamente team@anointed.it con foto del difetto. Provvederemo alla sostituzione o al rimborso completo, con spese di spedizione a nostro carico.'
+              : 'In case of a defective or non-conforming product, contact team@anointed.it immediately with photos of the defect. We will arrange a replacement or full refund, with shipping costs at our expense.'
             }</p>
           </Section>
 

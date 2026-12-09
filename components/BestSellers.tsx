@@ -1,4 +1,5 @@
 'use client'
+import FotoProdotto from '@/components/FotoProdotto'
 import { useRef, useEffect, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -61,7 +62,8 @@ function ProductCard({ prodotto, i, visible, shopNow, locale }: any) {
   return (
     <Link href={`/${locale}/prodotti/${prodotto.slug}`} onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
       style={{ textDecoration: 'none', opacity: visible ? 1 : 0, transform: visible ? 'translateY(0)' : 'translateY(24px)', transition: `opacity 0.7s ease ${i*0.1}s, transform 0.7s ease ${i*0.1}s`, display: 'block' }}>
-      <div style={{ aspectRatio: '3/4', background: hasImage ? `url(${prodotto.immagini[0]}) center/cover` : 'linear-gradient(135deg, #e8d2c3 0%, #c1a99a 100%)', borderRadius: '2px', marginBottom: '1rem', overflow: 'hidden', position: 'relative' }}>
+      <div style={{ aspectRatio: '3/4', background: hasImage ? '#fff' : 'linear-gradient(135deg, #e8d2c3 0%, #c1a99a 100%)', borderRadius: '2px', marginBottom: '1rem', overflow: 'hidden', position: 'relative' }}>
+        {hasImage && <FotoProdotto src={prodotto.immagini[0]} alt={prodotto.nome} />}
         {!hasImage && (
           <Image src="/monogram-brown.svg" alt="" width={40} height={40}
             style={{ position: 'absolute', top: '12px', left: '12px', width: '32px', height: '32px', opacity: 0.2, pointerEvents: 'none' }} />

@@ -9,8 +9,9 @@ export const AZIENDA = {
   sede: 'Viale Asiago 113, 36061 Bassano del Grappa (VI), Italia',
   rea: 'VI-418964',
   capitaleSociale: '',  // non applicabile: impresa individuale
-  pec: 'sofia.meneghetti@pec.it',
+  pec: '',             // non mostrata (richiesta di Sofia, 09/12/2026)
   email: 'info@anointed.it',
+  emailResi: 'team@anointed.it', // resi, recesso, prodotti difettosi
 }
 
 export function datiVenditore() {

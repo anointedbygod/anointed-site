@@ -1,4 +1,5 @@
 'use client'
+import FotoProdotto from '@/components/FotoProdotto'
 import { useEffect, useState, useRef } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -85,7 +86,8 @@ function ProdCard({ p, i, visible, shopNow, locale }: any) {
   return (
     <Link href={`/${locale}/prodotti/${p.slug}`} onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
       style={{ textDecoration: 'none', opacity: visible ? 1 : 0, transform: visible ? 'translateY(0)' : 'translateY(24px)', transition: `opacity 0.7s ease ${i*0.1}s, transform 0.7s ease ${i*0.1}s`, display: 'block' }}>
-      <div style={{ aspectRatio: '3/4', background: hasImg ? `url(${p.immagini[0]}) center/cover` : 'linear-gradient(135deg, #e8d2c3 0%, #c1a99a 100%)', borderRadius: '2px', marginBottom: '1rem', overflow: 'hidden', position: 'relative' }}>
+      <div style={{ aspectRatio: '3/4', background: hasImg ? '#fff' : 'linear-gradient(135deg, #e8d2c3 0%, #c1a99a 100%)', borderRadius: '2px', marginBottom: '1rem', overflow: 'hidden', position: 'relative' }}>
+        {hasImg && <FotoProdotto src={p.immagini[0]} alt={p.nome} />}
         <div style={{ position: 'absolute', inset: 0, background: 'rgba(58,46,43,0.06)', opacity: hovered ? 1 : 0, transition: 'opacity 0.3s' }} />
         <div style={{ position: 'absolute', bottom: '1rem', left: '50%', transform: hovered ? 'translateX(-50%) translateY(0)' : 'translateX(-50%) translateY(8px)', opacity: hovered ? 1 : 0, transition: 'opacity 0.3s, transform 0.3s', background: 'rgba(241,234,228,0.92)', backdropFilter: 'blur(8px)', borderRadius: '1px', padding: '0.45rem 1.1rem', whiteSpace: 'nowrap' }}>
           <span style={{ fontFamily: 'Inter, sans-serif', fontSize: '10px', letterSpacing: '0.14em', color: '#3a2e2b' }}>{shopNow}</span>

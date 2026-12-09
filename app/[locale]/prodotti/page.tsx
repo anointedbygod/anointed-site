@@ -1,4 +1,5 @@
 'use client'
+import FotoProdotto from '@/components/FotoProdotto'
 import { COMING_SOON, GENERI_ATTIVI } from '@/lib/config'
 
 import { useState, useEffect } from 'react'
@@ -118,7 +119,8 @@ function ProductCard({ prodotto, i, locale }: { prodotto: Prodotto; i: number; l
     <Link href={`/${locale}/prodotti/${prodotto.slug}`} onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
       style={{ textDecoration: 'none', display: 'block', opacity: 1, animation: `fadeUp 0.5s ease ${i * 0.06}s both` }}>
       <style>{`@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}`}</style>
-      <div style={{ aspectRatio: '3/4', background: hasImg ? `url(${prodotto.immagini[0]}) center/cover` : 'linear-gradient(135deg, #e8d2c3 0%, #c1a99a 100%)', borderRadius: '2px', marginBottom: '0.875rem', overflow: 'hidden', position: 'relative' }}>
+      <div style={{ aspectRatio: '3/4', background: hasImg ? '#fff' : 'linear-gradient(135deg, #e8d2c3 0%, #c1a99a 100%)', borderRadius: '2px', marginBottom: '0.875rem', overflow: 'hidden', position: 'relative' }}>
+        {hasImg && <FotoProdotto src={prodotto.immagini[0]} alt={prodotto.nome} />}
         <div style={{ position: 'absolute', top: '10px', right: '10px', zIndex: 3 }} onClick={e => e.preventDefault()}>
           <WishlistButton prodottoId={prodotto.id} size={16} />
         </div>

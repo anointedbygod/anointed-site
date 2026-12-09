@@ -1,4 +1,5 @@
 'use client'
+import FotoProdotto from '@/components/FotoProdotto'
 import { COMING_SOON } from '@/lib/config'
 
 import { useState, useEffect } from 'react'
@@ -103,7 +104,8 @@ export default function ProdottoPage() {
 
           {/* LEFT — Gallery */}
           <div>
-            <div style={{ aspectRatio: '3/4', borderRadius: '2px', overflow: 'hidden', background: imgs[activeImg] ? `url(${imgs[activeImg]}) center/cover` : 'linear-gradient(135deg, #e8d2c3 0%, #c1a99a 100%)', marginBottom: '0.75rem', position: 'relative' }}>
+            <div style={{ aspectRatio: '3/4', borderRadius: '2px', overflow: 'hidden', background: imgs[activeImg] ? '#fff' : 'linear-gradient(135deg, #e8d2c3 0%, #c1a99a 100%)', marginBottom: '0.75rem', position: 'relative' }}>
+        {imgs[activeImg] && <FotoProdotto src={imgs[activeImg]} alt={prodotto.nome} />}
               <div style={{ position: 'absolute', top: '16px', right: '16px', zIndex: 2 }}>
                 <WishlistButton prodottoId={prodotto.id} />
               </div>
