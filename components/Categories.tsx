@@ -13,7 +13,7 @@ const DYN_COLORS = [
   { bg: '#e8d2c3', monogram: '/monogram-brown.svg', light: true },
 ]
 
-interface CatItem { slug: string; nome: string; bg: string; monogram: string; light: boolean; immagine?: string | null }
+interface CatItem { slug: string; nome: string; bg: string; monogram: string; light: boolean; immagine?: string | null; x?: number; y?: number }
 
 export default function Categories() {
   const [active, setActive] = useState(0)
@@ -37,6 +37,8 @@ export default function Categories() {
           slug: s.slug,
           nome: inLingua(locale, s.nome, s.nome_it),
           immagine: s.immagine || null,
+          x: typeof s.immagine_x === 'number' ? s.immagine_x : 50,
+          y: typeof s.immagine_y === 'number' ? s.immagine_y : 50,
           ...DYN_COLORS[i % DYN_COLORS.length],
         }))
         setItems(dynItems)
@@ -111,7 +113,7 @@ export default function Categories() {
                 <>
                   {/* Foto caricata dall'admin (Sezioni), "velo tonale": le card laterali sono in seppia nel colore
                       della card; quella centrale si svela nei colori veri con un fade e uno zoom lentissimo */}
-                  <div aria-hidden style={{ position: 'absolute', inset: 0, background: `url(${cat.immagine}) center/cover`, pointerEvents: 'none', filter: isActive ? 'grayscale(0) contrast(1)' : 'grayscale(1) contrast(0.9)', transform: isActive ? 'scale(1.06)' : 'scale(1)', transition: 'filter 1.1s ease, transform 7s cubic-bezier(0.22,0.61,0.36,1)' }} />
+                  <div aria-hidden style={{ position: 'absolute', inset: 0, background: `url(${cat.immagine}) ${cat.x ?? 50}% ${cat.y ?? 50}%/cover no-repeat`, pointerEvents: 'none', filter: isActive ? 'grayscale(0) contrast(1)' : 'grayscale(1) contrast(0.9)', transform: isActive ? 'scale(1.06)' : 'scale(1)', transition: 'filter 1.1s ease, transform 7s cubic-bezier(0.22,0.61,0.36,1)' }} />
                   <div aria-hidden style={{ position: 'absolute', inset: 0, background: cat.bg, mixBlendMode: 'color', opacity: isActive ? 0 : 1, transition: 'opacity 1.1s ease', pointerEvents: 'none' }} />
                   <div aria-hidden style={{ position: 'absolute', inset: 0, background: cat.bg, opacity: isActive ? 0 : 0.45, transition: 'opacity 1.1s ease', pointerEvents: 'none' }} />
                   <div aria-hidden style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(30,22,20,0) 55%, rgba(30,22,20,0.5) 100%)', pointerEvents: 'none' }} />
