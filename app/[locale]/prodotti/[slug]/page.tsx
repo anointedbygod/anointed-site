@@ -4,7 +4,7 @@ import { inLingua } from '@/lib/lingua'
 import { IconaCura, ETICHETTE_CURA, soloCodiciValidi } from '@/components/IconeCura'
 import { COMING_SOON } from '@/lib/config'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { tracciaVistaProdotto, tracciaAggiuntaCarrello } from '@/lib/tracciamento'
 import { useParams, usePathname } from 'next/navigation'
 import Image from 'next/image'
@@ -31,6 +31,7 @@ export default function ProdottoPage() {
   const [activeImg, setActiveImg] = useState(0)
   const [added, setAdded] = useState(false)
   const [guidaAperta, setGuidaAperta] = useState(false)
+  const swipeX = useRef(0)
 
   useEffect(() => {
     fetch('/api/prodotti').then(r => r.json()).then(async (data: Prodotto[]) => {
@@ -65,6 +66,7 @@ export default function ProdottoPage() {
     : prodotto.immagini?.length ? prodotto.immagini : ['']
 
   const prezzo = prodotto.prezzo_per_colore && selectedColore ? selectedColore.prezzo_aggiuntivo : prodotto.prezzo
+  const vaiA = (i: number) => setActiveImg(((i % imgs.length) + imgs.length) % imgs.length)
   const nomeL = inLingua(locale, prodotto.nome, prodotto.nome_it)
   const descrL = inLingua(locale, prodotto.descrizione, prodotto.descrizione_it)
   const composizioneL = inLingua(locale, prodotto.composizione, prodotto.composizione_it)
@@ -111,8 +113,9 @@ export default function ProdottoPage() {
         <div className="prod-layout" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4rem', alignItems: 'start' }}>
 
           {/* LEFT — Gallery */}
-          <div>
-            <div style={{ aspectRatio: '3/4', borderRadius: '2px', overflow: 'hidden', background: imgs[activeImg] ? '#fff' : 'linear-gradient(135deg, #e8d2c3 0%, #c1a99a 100%)', marginBottom: '0.75rem', position: 'relative' }}>
+          <div className="prod-gallery" style={{ width: 'min(100%, calc((100vh - 230px) * 0.75))', minWidth: 'min(100%, 300px)' }}>
+            <div onTouchStart={e => { swipeX.current = e.touches[0].clientX }} onTouchEnd={e => { const d = e.changedTouches[0].clientX - swipeX.current; if (Math.abs(d) > 40) vaiA(activeImg + (d < 0 ? 1 : -1)) }}
+              style={{ aspectRatio: '3/4', borderRadius: '2px', overflow: 'hidden', background: imgs[activeImg] ? '#fff' : 'linear-gradient(135deg, #e8d2c3 0%, #c1a99a 100%)', marginBottom: '0.75rem', position: 'relative' }}>
         {imgs[activeImg] && <FotoProdotto src={imgs[activeImg]} alt={nomeL} meta={metaDi(prodotto.foto_meta, imgs[activeImg])} />}
               <div style={{ position: 'absolute', top: '16px', right: '16px', zIndex: 2 }}>
                 <WishlistButton prodottoId={prodotto.id} />
@@ -126,9 +129,16 @@ export default function ProdottoPage() {
                 </>
               )}
               {imgs[activeImg] && <Image src="/monogram-beige.svg" alt="" width={60} height={60} style={{ position: 'absolute', top: '16px', left: '16px', width: '44px', height: '44px', opacity: 0.12, pointerEvents: 'none', zIndex: 1 }} />}
+              {imgs.length > 1 && (
+                <>
+                  <button type="button" className="gal-freccia" aria-label={locale === 'it' ? 'Foto precedente' : 'Previous photo'} onClick={() => vaiA(activeImg - 1)} style={{ left: '12px' }}>‹</button>
+                  <button type="button" className="gal-freccia" aria-label={locale === 'it' ? 'Foto successiva' : 'Next photo'} onClick={() => vaiA(activeImg + 1)} style={{ right: '12px' }}>›</button>
+                  <span style={{ position: 'absolute', bottom: '12px', left: '50%', transform: 'translateX(-50%)', zIndex: 2, fontFamily: 'Inter, sans-serif', fontSize: '10.5px', letterSpacing: '0.12em', color: '#3a2e2b', background: 'rgba(241,234,228,0.88)', padding: '0.3rem 0.65rem', borderRadius: '100px' }}>{activeImg + 1} / {imgs.length}</span>
+                </>
+              )}
             </div>
             {imgs.length > 1 && (
-              <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+              <div style={{ display: 'flex', gap: '0.5rem', overflowX: 'auto', paddingBottom: '4px' }}>
                 {imgs.map((img, i) => (
                   <button key={i} onClick={() => setActiveImg(i)} style={{ width: '56px', height: '70px', borderRadius: '2px', border: 'none', background: img ? `url(${img}) ${metaDi(prodotto.foto_meta, img)?.x ?? 50}% ${metaDi(prodotto.foto_meta, img)?.y ?? 50}%/cover` : '#e8d2c3', cursor: 'pointer', padding: 0, flexShrink: 0, outline: i === activeImg ? '1.5px solid #3a2e2b' : '1.5px solid transparent', outlineOffset: '2px', opacity: i === activeImg ? 1 : 0.6 }} />
                 ))}
@@ -150,12 +160,12 @@ export default function ProdottoPage() {
                 <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '10px', letterSpacing: '0.16em', color: '#3a2e2b', margin: '0 0 0.75rem', fontWeight: 500 }}>
                   {colorLabel} — <span style={{ color: '#5d4d42', fontWeight: 400 }}>{nomeColore(selectedColore)}</span>
                 </p>
-                <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                <div style={{ display: 'flex', gap: conCampioni ? '0.75rem' : '0.5rem', flexWrap: 'wrap', alignItems: 'flex-start' }}>
                   {conCampioni ? colori.map(colore => {
                     const scelto = selectedColore?.id === colore.id
                     return (
                       <button key={colore.id} onClick={() => setSelectedColore(colore)} aria-pressed={scelto} title={nomeColore(colore)}
-                        style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', width: '84px', textAlign: 'left' }}>
+                        style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', width: '84px', textAlign: 'left', display: 'flex', flexDirection: 'column', justifyContent: 'flex-start', alignSelf: 'flex-start' }}>
                         <span style={{ display: 'block', height: '46px', borderRadius: '4px', background: colore.hex || 'linear-gradient(135deg, #e8d2c3, #c1a99a)', border: '1px solid rgba(58,46,43,0.12)', outline: scelto ? '1.5px solid #3a2e2b' : '1.5px solid transparent', outlineOffset: '3px', transition: 'outline-color 0.2s' }} />
                         <span style={{ display: 'block', fontFamily: 'Inter, sans-serif', fontSize: '11px', color: '#3a2e2b', marginTop: '0.55rem', fontWeight: scelto ? 500 : 400, lineHeight: 1.3 }}>{nomeColore(colore)}</span>
                       </button>
@@ -235,9 +245,14 @@ export default function ProdottoPage() {
       </div>
 
       <style>{`
+        .gal-freccia { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 38px; height: 38px; border-radius: 50%; border: none; cursor: pointer;
+          background: rgba(241,234,228,0.88); color: #3a2e2b; font-size: 22px; line-height: 1; display: flex; align-items: center; justify-content: center; padding: 0 0 3px;
+          box-shadow: 0 2px 10px rgba(58,46,43,0.12); transition: background 0.2s, transform 0.2s; }
+        .gal-freccia:hover { background: #f1eae4; transform: translateY(-50%) scale(1.06); }
         @media (max-width: 767px) {
           .prod-layout { grid-template-columns: 1fr !important; gap: 1.5rem !important; }
           .prod-info { position: static !important; }
+          .prod-gallery { width: 100% !important; }
         }
       `}</style>
       {guidaAperta && prodotto.tabella_taglie && (
