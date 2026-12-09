@@ -108,9 +108,13 @@ export default function Categories() {
               style={{ position: 'absolute', width: '280px', height: '380px', background: cat.bg, borderRadius: '4px', display: 'flex', flexDirection: 'column', alignItems: 'flex-end', justifyContent: 'flex-end', padding: '1.25rem', textDecoration: 'none', transformStyle: 'preserve-3d', transition: 'transform 0.55s cubic-bezier(0.25,0.46,0.45,0.94), opacity 0.55s ease, filter 0.55s ease, box-shadow 0.55s ease', overflow: 'hidden', ...getStyle(i) }}>
               {cat.immagine && !soon ? (
                 <>
-                  {/* Foto caricata dall'admin (Sezioni) + velatura in basso per leggere il nome */}
-                  <div aria-hidden style={{ position: 'absolute', inset: 0, background: `url(${cat.immagine}) center/cover`, pointerEvents: 'none' }} />
-                  <div aria-hidden style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(30,22,20,0) 55%, rgba(30,22,20,0.55) 100%)', pointerEvents: 'none' }} />
+                  {/* Foto caricata dall'admin (Sezioni), "velo tonale": le card laterali sono in seppia nel colore
+                      della card; quella centrale si svela nei colori veri con un fade e uno zoom lentissimo */}
+                  <div aria-hidden style={{ position: 'absolute', inset: 0, background: `url(${cat.immagine}) center/cover`, pointerEvents: 'none', filter: isActive ? 'grayscale(0) contrast(1)' : 'grayscale(1) contrast(0.9)', transform: isActive ? 'scale(1.06)' : 'scale(1)', transition: 'filter 1.1s ease, transform 7s cubic-bezier(0.22,0.61,0.36,1)' }} />
+                  <div aria-hidden style={{ position: 'absolute', inset: 0, background: cat.bg, mixBlendMode: 'color', opacity: isActive ? 0 : 1, transition: 'opacity 1.1s ease', pointerEvents: 'none' }} />
+                  <div aria-hidden style={{ position: 'absolute', inset: 0, background: cat.bg, opacity: isActive ? 0 : 0.45, transition: 'opacity 1.1s ease', pointerEvents: 'none' }} />
+                  <div aria-hidden style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(30,22,20,0) 55%, rgba(30,22,20,0.5) 100%)', pointerEvents: 'none' }} />
+                  <Image src="/monogram-beige.svg" alt="" width={48} height={48} style={{ position: 'absolute', top: '14px', left: '14px', width: '40px', height: '40px', opacity: isActive ? 0.5 : 0.3, pointerEvents: 'none', transition: 'opacity 0.6s' }} />
                 </>
               ) : (
                 <>
