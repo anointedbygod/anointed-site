@@ -1,4 +1,5 @@
 'use client'
+import { ordinaTaglie } from '@/lib/taglie'
 import GalleriaProdotto from '@/components/GalleriaProdotto'
 import { inLingua } from '@/lib/lingua'
 import { IconaCura, ETICHETTE_CURA, soloCodiciValidi } from '@/components/IconeCura'
@@ -68,7 +69,7 @@ export default function ProdottoPage() {
   const icone = soloCodiciValidi(prodotto.cura_icone)
   const nomeColore = (c: ColoreData | null) => c ? inLingua(locale, c.nome, c.nome_it) : ''
   const conCampioni = colori.some(c => c.hex)
-  const taglieDisponibili = selectedColore ? selectedColore.varianti?.filter(v => v.colore_id === selectedColore.id || v.colore === selectedColore.nome) || [] : prodotto.varianti || []
+  const taglieDisponibili = ordinaTaglie(selectedColore ? selectedColore.varianti?.filter(v => v.colore_id === selectedColore.id || v.colore === selectedColore.nome) || [] : prodotto.varianti || [])
   const varianteSel = taglieDisponibili.find(v => v.taglia === selectedTaglia)
   const inStock = !varianteSel || varianteSel.stock > 0
 
