@@ -423,7 +423,7 @@ export default function CheckoutPage() {
                 </div>
                 {scontoApplicato && (
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
-                    <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '12px', color: '#4a7a5a', margin: 0 }}>Sconto ({scontoApplicato.codice})</p>
+                    <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '12px', color: '#4a7a5a', margin: 0 }}>{locale === 'it' ? 'Sconto' : 'Discount'} ({scontoApplicato.codice})</p>
                     <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '12px', color: '#4a7a5a', margin: 0 }}>-€{importoSconto.toFixed(2)}</p>
                   </div>
                 )}
@@ -436,7 +436,7 @@ export default function CheckoutPage() {
                   </p>
                 </div>
                 <div style={{ borderTop: '1px solid rgba(193,169,154,0.2)', paddingTop: '1rem', display: 'flex', justifyContent: 'space-between' }}>
-                  <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '15px', fontWeight: 500, color: '#3a2e2b', margin: 0 }}>TOTALE</p>
+                  <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '15px', fontWeight: 500, color: '#3a2e2b', margin: 0 }}>{locale === 'it' ? 'TOTALE' : 'TOTAL'}</p>
                   <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '15px', fontWeight: 500, color: '#3a2e2b', margin: 0 }}>€{totaleFinale.toFixed(2)}</p>
                 </div>
               </div>

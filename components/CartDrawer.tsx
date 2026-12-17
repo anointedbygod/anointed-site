@@ -93,7 +93,7 @@ export default function CartDrawer({ open, onClose }: { open: boolean; onClose: 
               <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '11px', color: '#5d4d42', margin: 0 }}>{shipping}</p>
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
-              <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '15px', fontWeight: 500, color: '#3a2e2b', margin: 0 }}>TOTALE</p>
+              <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '15px', fontWeight: 500, color: '#3a2e2b', margin: 0 }}>{locale === 'it' ? 'TOTALE' : 'TOTAL'}</p>
               <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '15px', fontWeight: 500, color: '#3a2e2b', margin: 0 }}>€ {totale().toFixed(2)}</p>
             </div>
             <button onClick={() => { onClose(); router.push(`/${locale}/checkout`) }}
